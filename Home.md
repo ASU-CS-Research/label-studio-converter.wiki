@@ -4,6 +4,5 @@ Specifically, this is used for importing pre-labeled images in the YOLO format i
 
 * Using serve-data.py to host the image data locally.
 * Converting yolo labels to label studio format for Segmentation models and for Detection models.
-* Cleaning the data and then importing the file into Label studio
-
+* Cleaning the data and then importing the images and labels into label studio
 

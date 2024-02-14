@@ -1,5 +1,3 @@
-## Segmentation Models
-
 Make sure you know the path to the YOLO data, that contains the following: 
 ```
 --- images/
@@ -16,7 +14,3 @@ Or, to display a help message
 ```
 python3 -m label_studio_converter.yolo_import -h
 ```
-
-## Detection Models
-
-(((Haven't done it yet, but will do soon!)))

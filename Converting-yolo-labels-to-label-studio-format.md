@@ -1,14 +1,16 @@
-Make sure you know the path to the YOLO data, that contains the following: 
+To convert the yolo labels to the label studio format, we use the script `label_studio_converter/yolo_import.py`.
+
+The first option is the path to the YOLO data, `-i` that contains the following: 
 ```
 --- images/
 --- labels/
 --- classes.txt
 ```
-As well as knowing the type of the labels, which is currently `polygonlabels` for segmentation and `rectanglelabels` for detection. 
+The next option is the type of the labels `-y`, which is currently `polygonlabels` for segmentation and `rectanglelabels` for detection. Defaults to `polygonlabels`.
 
-The next option is the output filepath, which can be any name as long as it is not already a file and it ends with `.json`.
+The next option is the output filepath `-o`, which can be any name as long as it is not already a file and it ends with `.json`.
 
-Lastly, the final option is the image extensions which is a comma separated list of file extensions, such as the default: `.jpg,.png,.jpeg`. 
+Lastly, the final option `-e` is the image extensions which is a comma separated list of file extensions, such as the default: `.jpg,.png,.jpeg`. 
 
 Then, run the following command:
 

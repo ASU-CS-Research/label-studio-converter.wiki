@@ -2,13 +2,23 @@
 
 These steps assume both of the previous steps, [serving the data](https://github.com/ASU-CS-Research/label-studio-converter/wiki/Using-serve%E2%80%90data.py-to-host-the-image-data-locally) and [converting the labels](https://github.com/ASU-CS-Research/label-studio-converter/wiki/Converting-yolo-labels-to-label-studio-format), have been completed successfully.
 
-Locate the `yolo_{detect_or_seg}.json` file output by the [converting the labels](https://github.com/ASU-CS-Research/label-studio-converter/wiki/Converting-yolo-labels-to-label-studio-format) step, most likely in `outputs/`. Also, make sure you know the port that the images are being served on following the [serving the data](https://github.com/ASU-CS-Research/label-studio-converter/wiki/Using-serve%E2%80%90data.py-to-host-the-image-data-locally) step. Pass these two into the `local_storage_to_hosting.py` as so:
+Locate the `JSON` file output by the [converting the labels](https://github.com/ASU-CS-Research/label-studio-converter/wiki/Converting-yolo-labels-to-label-studio-format) step. Also, make sure you know the port that the images are being served on following the [serving the data](https://github.com/ASU-CS-Research/label-studio-converter/wiki/Using-serve%E2%80%90data.py-to-host-the-image-data-locally) step. Lastly, get the relative path from your root data directory to your images directory.
+
+Pass these three into the `local_storage_to_hosting.py` as so:
 
 ```
-python3 local_storage_to_hosting.py -p <port> -f <path to the label studio annotations file>
+python3 local_storage_to_hosting.py -p <port> -ls <path to the label studio annotations file> -fp <relative path from the root data directory to the images directory>
 ```
 
-Which outputs a new file, `yolo_{detect_or_seg}_{port}` to the same directory as the file denoted by `-f`.
+Which outputs a new file, `{name of the label studio annotations file}_{port}.json` to the same directory as the file denoted by `-ls`.
+
+For example, if you were cleaning the data from the json file output by [converting the labels](https://github.com/ASU-CS-Research/label-studio-converter/wiki/Converting-yolo-labels-to-label-studio-format), `outputs/yolo_seg.json`, on port 3030 with `serve-data.py` being run in `~/data` and your images were in `~/data/yolo/images`, you would run this command:
+
+```
+python3 local_storage_to_hosting.py -p 3030 -ls outputs/yolo_seg.json -fp yolo/images
+```
+
+Which then creates an updated `json` file `yolo_seg_3030.json` in `outputs/`.
 
 ## Importing the images and labels
 

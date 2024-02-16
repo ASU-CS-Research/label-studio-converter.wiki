@@ -2,7 +2,7 @@
 
 These steps assume both of the previous steps, [serving the data](https://github.com/ASU-CS-Research/label-studio-converter/wiki/Using-serve%E2%80%90data.py-to-host-the-image-data-locally) and [converting the labels](https://github.com/ASU-CS-Research/label-studio-converter/wiki/Converting-yolo-labels-to-label-studio-format), have been completed successfully.
 
-Locate the `JSON` file output by the [converting the labels](https://github.com/ASU-CS-Research/label-studio-converter/wiki/Converting-yolo-labels-to-label-studio-format) step. Also, make sure you know the port that the images are being served on following the [serving the data](https://github.com/ASU-CS-Research/label-studio-converter/wiki/Using-serve%E2%80%90data.py-to-host-the-image-data-locally) step. Lastly, get the relative path from your root data directory to your images directory.
+Locate the `JSON` file output by the [converting the labels](https://github.com/ASU-CS-Research/label-studio-converter/wiki/Converting-yolo-labels-to-label-studio-format) step. Also, make sure you know the port that the images are being served on following the [serving the data](https://github.com/ASU-CS-Research/label-studio-converter/wiki/Using-serve%E2%80%90data.py-to-host-the-image-data-locally) step. Lastly, get the relative path from your root data directory to your images directory. (The relative path defaults to an empty string, to be used if `serve-data.py` is being run from the images directory).
 
 Pass these three into the `local_storage_to_hosting.py` as so:
 

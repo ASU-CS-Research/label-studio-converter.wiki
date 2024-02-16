@@ -22,9 +22,4 @@ Which can be used multiple times if multiple ports are needed, such as if you ne
 ssh -L 8000:localhost:8000 -L 3030:localhost:3030 <user>@<ip>
 ```
 
-Below are the currently used ports for projects. If you want an export of all images from a specific project, then you must forward ALL of the ports listed (plus, ask around to make sure they're up to date.)
-
-| Project                         | Used ports       |
-|---------------------------------|------------------|
-| Stripe Segmentation             | 3031, 3032, 3033 | 
-| Drone and Worker Classification |                  | 
+Currently, port 8000 is used for the label studio front end and port 3030 is used for local image hosting.
